@@ -1,0 +1,6 @@
+interface:
+  display_name: "Commit and Push"
+  short_description: "Commit and push completed Git project work by default"
+  default_prompt: "Use $commit-and-push to finish this Git project task with validation, a scoped commit, and a normal push unless I specify otherwise."
+policy:
+  allow_implicit_invocation: true

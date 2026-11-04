@@ -98,6 +98,10 @@ Use the mac-diagnostics skill to diagnose this Mac's storage, CPU, memory, and n
 Japanese prompt samples:
 
 ```text
+$commit-and-push を使って、この修正を検証後にcommit・pushまで進めて。別の指示がなければ作業完了ごとに実行して。
+```
+
+```text
 $mac-diagnostics を使って、このMacのストレージ、CPU、メモリ、ネットワーク状態を診断して。
 ```
 
@@ -192,6 +196,7 @@ Google Adsのテストアカウントにキャンペーンを作って、GAQLで
 
 ## Available Skills
 
+- `commit-and-push`: Finish changes in Git-managed projects with relevant validation, a scoped commit, and a normal push by default. Explicit user instructions override this preference; read-only work and unrelated changes are excluded.
 - `mac-diagnostics`: Diagnose Mac storage, CPU, memory, battery, thermal hints, listening ports, DNS, routing, Wi-Fi band/channel/DFS clues, connectivity, slow internet, Meet/Zoom dropouts, and localhost issues with read-only snapshots.
 - `docker-cleanup`: Inspect Docker disk usage and safely plan or run cleanup for unused containers, images, volumes, networks, system prune, builder/buildx cache, and Docker Compose resources.
 - `gcp-hosting-debug`: Debug GCP-hosted web services with read-only Cloud Run, HTTP(S) Load Balancer, Cloud Logging, Cloud SQL PostgreSQL, OAuth/OIDC/Auth0, TLS, and custom domain diagnostics.
