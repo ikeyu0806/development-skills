@@ -1,6 +1,6 @@
 ---
 name: mac-diagnostics
-description: Use when asked to diagnose this Mac's health, storage, CPU, memory, battery, thermal state, heavy processes, listening ports, DNS, routing, Wi-Fi band/channel/DFS/interference, VPN or DNS proxy clues, Google Meet/Zoom call dropouts, slow internet, localhost issues, or general network troubleshooting. This skill gathers read-only system and network snapshots, interprets symptoms, and recommends safe next actions without deleting files or changing settings unless the user explicitly approves.
+description: Use when asked to diagnose this Mac's health, storage, CPU, memory, battery, thermal state, heavy processes, listening ports, DNS failures or suspected ISP DNS outages, routing, Wi-Fi band/channel/DFS/interference, VPN or DNS proxy clues, Google Meet/Zoom call dropouts, slow internet, localhost issues, or general network troubleshooting. Compares current DNS with Google Public DNS without changing settings; recommends safe next actions and requires explicit approval for reconfiguration.
 ---
 
 # Mac Diagnostics
@@ -53,6 +53,34 @@ bash mac-diagnostics/scripts/wifi_probe.sh meet.google.com --quality
 
 7. If the user provides Option-key Wi-Fi menu screenshots or `system_profiler SPAirPortDataType` output, interpret those before asking for more commands. Extract band, PHY mode, channel, channel width, RSSI/noise, transmit rate, security mode, DFS indicator, nearby channel crowding, DNS resolvers, and tunnel interfaces.
 8. Interpret the evidence before recommending actions. Separate confirmed findings from plausible causes.
+
+## DNS Failure Detection
+
+Both network and Wi-Fi probes automatically run `scripts/dns_probe.sh`. For DNS-only symptoms, run it directly:
+
+```bash
+bash mac-diagnostics/scripts/dns_probe.sh
+```
+
+It compares `apple.com` and `example.com` A records through the default `dig` resolver and Google Public DNS (`8.8.8.8`, `8.8.4.4`) in two rounds. It retains DNS response codes, query times, server addresses, and command failures. Bounded direct HTTPS HEAD probes also check the macOS application resolution path; these ignore proxy settings for that probe only and do not follow redirects. A failing HTTP/TLS request with a resolved IP is not a DNS failure.
+
+After confirming that an affected hostname is public, compare it explicitly:
+
+```bash
+bash mac-diagnostics/scripts/dns_probe.sh --public-target www.google.com
+```
+
+Never forward internal, private, VPN-only, or split-horizon hostnames to public DNS. Automatic comparisons use only the two fixed public controls; the target passed to the network/Wi-Fi probe is not automatically shared with Google.
+
+Interpret `assessment=` with its raw evidence:
+
+- `configured-dns-path-suspected`: both controls repeatedly fail through default/native resolution while Google responds. This matches symptoms where switching from ISP DNS to Google restores access. Identify whether the configured path is a router forwarder, ISP resolver, VPN, or local DNS proxy before attributing an ISP outage.
+- `dig-default-discrepancy` / `macos-resolver-path-suspected` / `resolver-discrepancy`: inspect macOS resolver routing, caching, and VPN/proxy evidence. `dig` does not use the same resolver routing as native macOS apps; browsers may also use their own secure DNS.
+- `domain-specific-resolver-discrepancy` / `target-dns-failure`: inspect the affected domain, negative caching, DNSSEC, and authoritative DNS. Healthy public controls do not rule out that domain's fault.
+- `public-dns-unavailable` / `inconclusive-or-intermittent`: compare gateway/direct-IP reachability and possible filtering, VPN, or sandbox restrictions. Failure to reach Google does not establish an ISP DNS outage. Retry failed lookups over TCP when needed to distinguish UDP filtering from resolver failures.
+- `no-dns-failure-observed`: sampled control A lookups worked; this does not prove past or intermittent failures absent, or validate every target/record type. Read the target A/AAAA and HTTP results too. `NOERROR` without the requested address and CNAME-only answers are not successful address lookups; missing AAAA alone is not an outage.
+
+When the configured DNS path is suspect and Google responds, recommend a temporary Google DNS test as a next action. Before any approved change, record the active network service, manual DNS entries or DHCP/automatic state, and rollback procedure. Change settings only with the user's specific approval; never disable DNSSEC, flush caches, or switch DNS automatically. Preserve VPN/split DNS requirements. This is on-demand detection, not a background monitor or automatic failover.
 
 ## Wi-Fi And Video Calls
 

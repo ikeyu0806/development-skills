@@ -197,7 +197,7 @@ Google Adsのテストアカウントにキャンペーンを作って、GAQLで
 ## Available Skills
 
 - `commit-and-push`: Finish changes in Git-managed projects with relevant validation, a scoped commit, and a normal push by default. Explicit user instructions override this preference; read-only work and unrelated changes are excluded.
-- `mac-diagnostics`: Diagnose Mac storage, CPU, memory, battery, thermal hints, listening ports, DNS, routing, Wi-Fi band/channel/DFS clues, connectivity, slow internet, Meet/Zoom dropouts, and localhost issues with read-only snapshots.
+- `mac-diagnostics`: Diagnose Mac health, Wi-Fi, and network issues with read-only snapshots, including repeated current-vs-Google DNS comparisons to detect suspected DNS path failures without changing settings.
 - `docker-cleanup`: Inspect Docker disk usage and safely plan or run cleanup for unused containers, images, volumes, networks, system prune, builder/buildx cache, and Docker Compose resources.
 - `gcp-hosting-debug`: Debug GCP-hosted web services with read-only Cloud Run, HTTP(S) Load Balancer, Cloud Logging, Cloud SQL PostgreSQL, OAuth/OIDC/Auth0, TLS, and custom domain diagnostics.
 - `local-web-service-debug`: Debug local Docker Compose web services with read-only Compose logs, browser/Playwright console and network signals, HTTP probes, and bounded PostgreSQL/MySQL diagnostics.

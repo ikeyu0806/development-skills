@@ -237,6 +237,9 @@ else
   run_block "Target host lookup" dscacheutil -q host -a name "$HOST"
 fi
 
+# Do not forward a potentially private target hostname to public DNS.
+bash "$(dirname "${BASH_SOURCE[0]}")/dns_probe.sh"
+
 section "Reachability"
 if has ping && [ -n "$DEFAULT_GATEWAY" ]; then
   run_limited_block "Ping default gateway" 40 ping -c "$PING_COUNT" -W 1000 "$DEFAULT_GATEWAY"

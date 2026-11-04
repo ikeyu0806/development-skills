@@ -30,7 +30,10 @@ Use these as heuristics, not hard rules. Prefer evidence from multiple signals b
 
 ## Network
 
-- DNS failures with successful router/default-route checks point to resolver or upstream DNS issues.
+- A configured route alone does not prove connectivity. Repeated default/native lookup failures for multiple public controls while Google DNS answers suggest a problem on the configured DNS path; confirm router forwarding, VPN/local proxies, and resolver ownership before naming an ISP outage.
+- Compare DNS response codes and actual address records, not just `dig` exit status or `+short` output. `SERVFAIL`, `REFUSED`, `NXDOMAIN`, timeout, and `NOERROR` without an address have different meanings. Successful DNS replies can still produce a zero command exit status on failure responses.
+- DNS query times are useful samples, not latency guarantees; repeat observations before diagnosing slowness. A different CDN address or an empty AAAA answer is not by itself evidence of an outage.
+- Native macOS resolution, `dig`/`resolv.conf`, VPN-scoped DNS, and browser secure DNS can take different paths. Native curl exit 6 indicates a name-resolution failure; TLS errors, HTTP status errors, and generic timeouts alone do not.
 - Packet loss above 1-2% on a short ping is suspicious; any repeated loss to the local router is a local Wi-Fi/router issue.
 - Latency to a nearby stable public host above 100 ms may be abnormal on home/office broadband, but depends on location and VPN.
 - HTTP failures with DNS and ping success often point to TLS, proxy, firewall, VPN, captive portal, or service-side issues.
@@ -46,3 +49,9 @@ Use these as heuristics, not hard rules. Prefer evidence from multiple signals b
 - DFS channels can cause brief Wi-Fi pauses or channel moves. For persistent call dropouts on 5 GHz DFS channels, test non-DFS channels 36, 40, 44, or 48 when available in the router region.
 - `WPA/WPA2 Personal` or "weak security" is a router age/security clue, not by itself proof of packet loss.
 - Multiple `utun*` interfaces are common on Macs. Treat them as evidence only when a matching VPN, security, or DNS proxy process is active or DNS routes through local 127.x resolvers.
+
+## DNS References
+
+- [Google Public DNS troubleshooting](https://developers.google.com/speed/public-dns/docs/troubleshooting): DNS failure modes, blocking, and UDP/TCP checks.
+- [Google Public DNS setup](https://developers.google.com/speed/public-dns/docs/using): resolver addresses and preserving original settings before a reversible change.
+- [ISC BIND dig manual](https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility): response output and query controls. For macOS routing differences, also read the installed `man dig` macOS NOTICE.

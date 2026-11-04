@@ -145,8 +145,13 @@ else
   run_block "dscacheutil host lookup" dscacheutil -q host -a name "$HOST"
 fi
 
+# Only fixed public controls are shared with Google automatically. The user's
+# target may be private or split-horizon and requires explicit public opt-in.
+bash "$(dirname "${BASH_SOURCE[0]}")/dns_probe.sh"
+
 section "Reachability"
 if has ping; then
+  run_limited_block "Ping public IP 8.8.8.8" 40 ping -c "$PING_COUNT" -W 1000 8.8.8.8
   run_limited_block "Ping" 80 ping -c "$PING_COUNT" -W 1000 "$HOST"
 fi
 if has curl; then
