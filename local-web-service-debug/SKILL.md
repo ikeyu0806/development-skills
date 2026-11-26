@@ -9,7 +9,7 @@ description: Use when asked to debug, inspect, or triage locally developed web s
 
 Use this skill to debug local or development web services with a repeatable, evidence-first workflow. It is intended for Docker Compose based apps, but the browser and database parts are useful for non-Compose apps too.
 
-Prefer the bundled scripts for the first pass:
+Start with the Compose snapshot below. For interactive browser reproduction on macOS, follow [chrome-browser-first](../chrome-browser-first/SKILL.md); use the browser probe as supplemental diagnostics when needed.
 
 ```bash
 bash local-web-service-debug/scripts/local_web_debug_snapshot.sh \
@@ -40,7 +40,7 @@ node local-web-service-debug/scripts/browser_probe.mjs \
 
 1. Identify the target: URL, Compose project directory, app/frontend/API/worker/db service names, failing user flow, expected behavior, and when it last worked.
 2. Run the Compose snapshot script from the target repository root. Use `--service` for the app/frontend/worker services involved and `--db-service` only when database state matters.
-3. Run the browser probe against the failing URL to collect console errors, `pageerror`, failed requests, `4xx/5xx` responses, storage/cookie names, timing, and a screenshot.
+3. Reproduce the failing URL using the browser selection workflow in Browser Checks. Collect console errors, `pageerror`, failed requests, `4xx/5xx` responses, storage/cookie names, timing, and a screenshot where supported; use the bundled browser probe for needed supplemental evidence.
 4. Add `curl -i -L` checks for health endpoints, API routes, callback URLs, and static assets when the browser probe shows HTTP failures.
 5. Inspect the database only after the symptom points there: connection errors, migration failures, lock waits, missing data, slow requests, or worker backlog.
 6. Read `references/signals.md` for symptom-specific interpretation. Read `references/postgres.md` before writing custom PostgreSQL queries.
@@ -64,6 +64,8 @@ docker stats --no-stream
 Use `docker compose config --services`, `--volumes`, `--networks`, `--profiles`, and `--images` instead of full `docker compose config` when secrets may be interpolated into the config.
 
 ## Browser Checks
+
+For interactive reproduction on macOS, use the user's Chrome app through an available extension or connection first, following [chrome-browser-first](../chrome-browser-first/SKILL.md). Request needed authentication or setup before considering the in-app browser. The headless probe below does not replace that workflow or reuse the user's Chrome session automatically.
 
 The browser probe uses Playwright when the target repository has `playwright` or `@playwright/test` installed. It defaults to headless Chromium and writes artifacts to `/private/tmp` or `/tmp`.
 

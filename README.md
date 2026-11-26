@@ -194,8 +194,23 @@ open PRがないローカルブランチを確認して、削除候補を安全�
 Google Adsのテストアカウントにキャンペーンを作って、GAQLで作成結果を確認して。本番アカウントには触らないで。
 ```
 
+## Default Browser Preference in Codex
+
+`chrome-browser-first` prefers the macOS Chrome app through its extension or browser connection for browser UI tasks, including tasks driven by other skills. If authentication or setup is needed, it asks the user first; the in-app browser is the fallback when Chrome remains unavailable.
+
+To apply this preference across Codex chats, add the following to `${CODEX_HOME:-$HOME/.codex}/AGENTS.md` after linking the skill:
+
+```markdown
+## Browser preference
+
+For browser UI tasks on macOS, including workflows from any skill, use the `chrome-browser-first` skill in your Codex home skills directory (normally `~/.codex/skills/chrome-browser-first/SKILL.md`). Prefer the user's Chrome app through its available extension or connection. If blocked, request needed authentication or setup and wait for the user's response before dependent work. Use the in-app browser when the user cannot complete setup, a retry after setup fails, or Chrome is unsupported in the environment. Do not treat silence as a reason to switch. Honor an explicit user choice of another browser or tab; keep using suitable APIs, CLIs, and connectors for operations they support.
+```
+
+The link scripts install skills only; they do not edit global instructions. [OpenAI's AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md) explains how global guidance is loaded. Start a new chat or restart Codex if the updated instructions or skill list have not loaded.
+
 ## Available Skills
 
+- `chrome-browser-first`: Prefer the macOS Chrome app for browser UI tasks; request authentication or setup before falling back to the in-app browser.
 - `commit-and-push`: Finish changes in Git-managed projects with relevant validation, a scoped commit, and a normal push by default. Explicit user instructions override this preference; read-only work and unrelated changes are excluded.
 - `mac-diagnostics`: Diagnose Mac health, Wi-Fi, and network issues with read-only snapshots, including repeated current-vs-Google DNS comparisons to detect suspected DNS path failures without changing settings.
 - `docker-cleanup`: Inspect Docker disk usage and safely plan or run cleanup for unused containers, images, volumes, networks, system prune, builder/buildx cache, and Docker Compose resources.
