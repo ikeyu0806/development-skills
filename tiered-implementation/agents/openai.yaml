@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tiered Implementation"
+  short_description: "Plan and review with the main model, delegate coding one tier down"
+  default_prompt: "Use $tiered-implementation to design this change with the current model, delegate the coding to a lower-tier model when supported, and review the result."
+policy:
+  allow_implicit_invocation: true
