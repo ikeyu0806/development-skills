@@ -102,6 +102,10 @@ $commit-and-push を使って、この修正を検証後にcommit・pushまで�
 ```
 
 ```text
+$implement-to-pr を使って、最新のmainから切ってこの機能を実装し、PR作成まで進めて。CIは監視しなくていい。
+```
+
+```text
 $tiered-implementation を使って、この機能を実装して。設計とレビューは今のモデルで行い、コーディングは一段下のモデルに任せて。
 ```
 
@@ -217,6 +221,7 @@ The link scripts install skills only; they do not edit global instructions. [Ope
 - `chrome-browser-first`: Prefer the macOS Chrome app for browser UI tasks; request authentication or setup before falling back to the in-app browser.
 - `commit-and-push`: Finish changes in Git-managed projects with relevant validation, a scoped commit, and a normal push by default. Explicit user instructions override this preference; read-only work and unrelated changes are excluded.
 - `tiered-implementation`: Design implementation plans and review diffs with the current (strongest) model, and delegate the token-heavy coding and test loop to a one-tier-lower model subagent (e.g. Opus → Sonnet) when the agent supports per-subagent model selection and the change is large enough to benefit; otherwise runs the same plan-implement-review flow in the current session.
+- `implement-to-pr`: Default end-to-end flow for development requests: branch from the latest base, run `tiered-implementation`, commit and push, and open a ready-for-review PR without watching CI. Explicit user instructions override each default.
 - `mac-diagnostics`: Diagnose Mac health, Wi-Fi, and network issues with read-only snapshots, including repeated current-vs-Google DNS comparisons to detect suspected DNS path failures without changing settings.
 - `docker-cleanup`: Inspect Docker disk usage and safely plan or run cleanup for unused containers, images, volumes, networks, system prune, builder/buildx cache, and Docker Compose resources.
 - `gcp-hosting-debug`: Debug GCP-hosted web services with read-only Cloud Run, HTTP(S) Load Balancer, Cloud Logging, Cloud SQL PostgreSQL, OAuth/OIDC/Auth0, TLS, and custom domain diagnostics.

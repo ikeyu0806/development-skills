@@ -1,0 +1,6 @@
+interface:
+  display_name: "Implement to PR"
+  short_description: "Branch from latest main, tiered implementation, commit, push, and open a PR without watching CI"
+  default_prompt: "Use $implement-to-pr to branch from the latest base, implement this task with tiered-implementation, then commit, push, and open a ready-for-review PR without monitoring CI."
+policy:
+  allow_implicit_invocation: true
